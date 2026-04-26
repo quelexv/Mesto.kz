@@ -1,0 +1,256 @@
+<!-- ==========================================================================
+   Форма добавления: страница для создания нового объявления.
+   ========================================================================== -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Добавить объект — Mesto.kz</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script
+      src="https://api-maps.yandex.ru/2.1/?lang=ru_RU"
+      type="text/javascript"
+    ></script>
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav container">
+        <div class="nav-left desktop-only">
+          <a href="catalog.html?type=Продажа">Купить</a>
+          <a href="catalog.html?type=Аренда">Аренда</a>
+          <a href="form.html">Продать</a>
+        </div>
+
+        <a href="index.html" class="logo">Mesto.kz</a>
+
+        <div class="nav-right">
+          <a href="stats.html" class="desktop-only">Статистика</a>
+          <a href="about.html" class="desktop-only">О проекте</a>
+          <a
+            href="favorites.html"
+            class="icon-btn header-icon"
+            title="Избранное"
+          >
+            <img
+              src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/heart.svg"
+              class="flaticon-img"
+              alt="favorites"
+            />
+          </a>
+          <button id="themeToggle" class="theme-btn" title="Переключить тему">
+            ☾
+          </button>
+          <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="catalog.html?type=Продажа">Купить</a>
+        <a href="catalog.html?type=Аренда">Аренда</a>
+        <a href="form.html">Продать</a>
+        <a href="stats.html">Статистика</a>
+        <a href="about.html">О проекте</a>
+      </div>
+    </header>
+
+    <section class="section-header text-center form-header">
+      <h1 class="hero-title-lg form-hero-title">Добавить объявление</h1>
+      <p class="hero-subtitle form-hero-subtitle">
+        Заполните информацию о вашей недвижимости
+      </p>
+    </section>
+
+    <main class="container">
+      <div class="form-card-new">
+        <form id="propertyForm">
+          <div class="form-section">
+            <h3 class="form-section-title">Основная информация</h3>
+
+            <div class="form-group-new">
+              <label for="title">Название объявления</label>
+              <input
+                type="text"
+                id="title"
+                placeholder="Например: 3-комнатная квартира в ЖК Highvill"
+                required
+              />
+            </div>
+
+            <div class="form-group-new">
+              <label for="description">Описание</label>
+              <textarea
+                id="description"
+                rows="5"
+                placeholder="Опишите состояние, преимущества, инфраструктуру вокруг..."
+              ></textarea>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title">Цена и расположение</h3>
+
+            <div class="form-row-new">
+              <div class="form-group-new">
+                <label for="price">Цена (₸)</label>
+                <div class="form-flex-row">
+                  <input
+                    type="number"
+                    id="price"
+                    placeholder="0"
+                    required
+                    class="flex-1"
+                  />
+                  <select id="rentPeriod" class="rent-period-select">
+                    <option value="месяц">/ месяц</option>
+                    <option value="неделя">/ неделю</option>
+                    <option value="день">/ день</option>
+                  </select>
+                </div>
+              </div>
+              <div class="form-group-new">
+                <label for="type">Тип сделки</label>
+                <select id="type">
+                  <option value="Продажа">Продажа</option>
+                  <option value="Аренда">Аренда</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group-new">
+              <label>Адрес (Область > Город > Район)</label>
+              <div class="address-cascading-grid">
+                <div id="regionContainer">
+                  <select id="region" required>
+                    <option value="">Выберите область</option>
+                  </select>
+                </div>
+                <div id="cityGroup" class="hidden-initially">
+                  <div id="cityContainer">
+                    <select id="city">
+                      <option value="">Выберите город</option>
+                    </select>
+                  </div>
+                </div>
+                <div id="districtGroup" class="hidden-initially">
+                  <div id="districtContainer">
+                    <input
+                      type="text"
+                      id="district"
+                      placeholder="Введите район"
+                    />
+                  </div>
+                </div>
+              </div>
+              <div class="map-outer-wrapper">
+                <div id="map" class="map-container"></div>
+              </div>
+              <p class="form-helper-text">
+                Кликните по карте, чтобы отметить точное расположение объекта
+              </p>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title">Детали и контакты</h3>
+            <div class="form-row-new">
+              <div class="form-group-new">
+                <label for="rooms">Количество комнат</label>
+                <input type="number" id="rooms" placeholder="0" required />
+              </div>
+              <div class="form-group-new">
+                <label for="floor">Этаж / из скольких</label>
+                <div class="form-flex-row-center">
+                  <input
+                    type="number"
+                    id="floor"
+                    placeholder="Этаж"
+                    class="flex-1"
+                  />
+                  <span class="text-muted">из</span>
+                  <input
+                    type="number"
+                    id="totalFloors"
+                    placeholder="Всего"
+                    class="flex-1"
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="form-row-new">
+              <div class="form-group-new">
+                <label for="area">Площадь (м²)</label>
+                <input
+                  type="number"
+                  id="area"
+                  placeholder="0"
+                  step="0.1"
+                  required
+                />
+              </div>
+              <div class="form-group-new">
+                <label for="contacts">Телефон</label>
+                <input
+                  type="tel"
+                  id="contacts"
+                  placeholder="+7 (700) 000-00-00"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-section">
+            <h3 class="form-section-title">Фотографии</h3>
+            <div class="form-group-new">
+              <label for="images">Основная фотография объекта</label>
+              <input type="file" id="images" accept="image/*" multiple />
+            </div>
+          </div>
+
+          <div class="form-actions-new">
+            <a href="catalog.html" class="btn-cancel">Отмена</a>
+            <button type="submit" class="btn-submit">
+              Сохранить объявление
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-left">
+          <h3 class="logo-footer">MESTO.KZ</h3>
+          <p>
+            Современная платформа для поиска недвижимости в<br />Казахстане.
+            Только проверенные объявления и актуальная<br />аналитика.
+          </p>
+          <p class="copyright">&copy; 2026 Mesto.kz. Все права защищены.</p>
+        </div>
+
+        <div class="footer-right">
+          <h4>КОНТАКТЫ</h4>
+          <p>+7 (705) 197-01-06</p>
+          <p>not.quelex@list.ru</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/dopamineadddicted/">Instagram</a>
+            <a href="https://www.tiktok.com/@fuckthewolrd?lang=ru-RU">TikTok</a>
+            <a href="https://www.facebook.com/?locale=ru_RU">Facebook</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/form.js"></script>
+  </body>
+</html>

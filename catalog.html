@@ -1,0 +1,197 @@
+<!-- ==========================================================================
+   Каталог объектов: страница поиска, фильтрации и просмотра списка недвижимости.
+   ========================================================================== -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mesto.kz — Аренда и продажа</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="page-catalog">
+    <header class="header">
+      <nav class="nav container">
+        <div class="nav-left desktop-only">
+          <a href="catalog.html?type=Продажа">Купить</a>
+          <a href="catalog.html?type=Аренда">Аренда</a>
+          <a href="form.html">Продать</a>
+        </div>
+
+        <a href="index.html" class="logo">Mesto.kz</a>
+
+        <div class="nav-right">
+          <a href="stats.html" class="desktop-only">Статистика</a>
+          <a href="about.html" class="desktop-only">О проекте</a>
+          <a
+            href="favorites.html"
+            class="icon-btn header-icon"
+            title="Избранное"
+          >
+            <img
+              src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/heart.svg"
+              class="flaticon-img"
+              alt="favorites"
+            />
+          </a>
+          <button id="themeToggle" class="theme-btn" title="Переключить тему">
+            ☾
+          </button>
+          <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="catalog.html?type=Продажа">Купить</a>
+        <a href="catalog.html?type=Аренда">Аренда</a>
+        <a href="form.html">Продать</a>
+        <a href="stats.html">Статистика</a>
+        <a href="about.html">О проекте</a>
+      </div>
+    </header>
+
+    <main class="container catalog-main-content">
+      <section class="catalog-search-section">
+        <div class="search-and-filter-row">
+          <div class="catalog-search-bar">
+            <img
+              src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/search.svg"
+              class="search-icon-left"
+              alt="search"
+            />
+            <input
+              type="text"
+              placeholder="Поиск по городу, району или ЖК..."
+              id="searchInput"
+            />
+          </div>
+          <button
+            id="toggleFiltersBtn"
+            class="btn btn-secondary filter-toggle-btn"
+          >
+            <img
+              src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/sliders-horizontal.svg"
+              alt="filters"
+              class="filter-icon-small"
+            />
+            Фильтры
+          </button>
+        </div>
+
+        <div class="filters-panel" id="filtersPanel">
+          <div class="filters-grid">
+            <div class="filter-group">
+              <label>Цена (₸)</label>
+              <div class="filter-inputs-row">
+                <input type="number" id="priceMin" placeholder="От" />
+                <span class="filter-dash">-</span>
+                <input type="number" id="priceMax" placeholder="До" />
+              </div>
+            </div>
+            <div class="filter-group">
+              <label>Площадь (м²)</label>
+              <div class="filter-inputs-row">
+                <input type="number" id="areaMin" placeholder="От" />
+                <span class="filter-dash">-</span>
+                <input type="number" id="areaMax" placeholder="До" />
+              </div>
+            </div>
+            <div class="filter-group">
+              <label>Комнатность</label>
+              <select id="filterRooms">
+                <option value="all">Любое кол-во</option>
+                <option value="1">1 комната</option>
+                <option value="2">2 комнаты</option>
+                <option value="3">3 комнаты</option>
+                <option value="4+">4+ комнат</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Тип жилья</label>
+              <select id="filterType">
+                <option value="all">Все типы</option>
+                <option value="Продажа">Продажа</option>
+                <option value="Аренда">Аренда</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Область / Регион</label>
+              <select id="filterRegion">
+                <option value="all">Любая область</option>
+              </select>
+            </div>
+            <div class="filter-group">
+              <label>Город / Поселок</label>
+              <select id="filterCity">
+                <option value="all">Любой город</option>
+              </select>
+            </div>
+          </div>
+          <div class="filters-actions">
+            <button class="btn btn-cancel" id="resetFiltersBtn">
+              Сбросить
+            </button>
+            <button class="btn btn-primary" id="applyFiltersBtn">
+              Применить
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <div class="catalog-property-grid" id="propertyGrid"></div>
+
+      <div class="pagination-container" id="paginationWrapper">
+        <button
+          id="prevPageBtn"
+          class="pagination-btn disabled"
+          aria-label="Предыдущая страница"
+        >
+          ❮ Назад
+        </button>
+        <div class="pagination-info" id="pageInfo"></div>
+        <button
+          id="nextPageBtn"
+          class="pagination-btn disabled"
+          aria-label="Следующая страница"
+        >
+          Вперед ❯
+        </button>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-left">
+          <h3 class="logo-footer">MESTO.KZ</h3>
+          <p>
+            Современная платформа для поиска недвижимости в<br />Казахстане.
+            Только проверенные объявления и актуальная<br />аналитика.
+          </p>
+          <p class="copyright">&copy; 2026 Mesto.kz. Все права защищены.</p>
+        </div>
+
+        <div class="footer-right">
+          <h4>КОНТАКТЫ</h4>
+          <p>+7 (705) 197-01-06</p>
+          <p>not.quelex@list.ru</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/dopamineadddicted/">Instagram</a>
+            <a href="https://www.tiktok.com/@fuckthewolrd?lang=ru-RU">TikTok</a>
+            <a href="https://www.facebook.com/?locale=ru_RU">Facebook</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/theme.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>

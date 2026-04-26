@@ -1,0 +1,210 @@
+<!-- ==========================================================================
+   О проекте: информационная страница о платформе Mesto.kz.
+   ========================================================================== -->
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>О проекте — Mesto.kz</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <header class="header">
+      <nav class="nav container">
+        <div class="nav-left desktop-only">
+          <a href="catalog.html?type=Продажа">Купить</a>
+          <a href="catalog.html?type=Аренда">Аренда</a>
+          <a href="form.html">Продать</a>
+        </div>
+
+        <a href="index.html" class="logo">Mesto.kz</a>
+
+        <div class="nav-right">
+          <a href="stats.html" class="desktop-only">Статистика</a>
+          <a href="about.html" class="desktop-only">О проекте</a>
+          <a
+            href="favorites.html"
+            class="icon-btn header-icon"
+            title="Избранное"
+          >
+            <img
+              src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/heart.svg"
+              class="flaticon-img"
+              alt="favorites"
+            />
+          </a>
+          <button id="themeToggle" class="theme-btn" title="Переключить тему">
+            ☾
+          </button>
+          <button class="burger-btn" id="burgerBtn" aria-label="Меню">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="catalog.html?type=Продажа">Купить</a>
+        <a href="catalog.html?type=Аренда">Аренда</a>
+        <a href="form.html">Продать</a>
+        <a href="stats.html">Статистика</a>
+        <a href="about.html">О проекте</a>
+      </div>
+    </header>
+
+    <main class="container about-page-new">
+      <section class="about-hero-new">
+        <div class="about-hero-content">
+          <h1 class="hero-title-lg about-hero-title">
+            Упрощаем поиск недвижимости в Казахстане.
+          </h1>
+          <p class="about-hero-subtitle">
+            Mesto.kz создан для того, чтобы сделать процесс покупки, продажи и
+            аренды жилья прозрачным, удобным и безопасным.
+          </p>
+        </div>
+        <div class="about-hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&q=80&w=1000"
+            alt="Building"
+          />
+        </div>
+      </section>
+
+      <section class="about-approach-section">
+        <h2 class="about-section-title text-center">Наш подход</h2>
+        <div class="approach-grid">
+          <div class="approach-card card-history">
+            <div class="approach-icon">
+              <img
+                src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/history.svg"
+                class="about-approach-icon"
+                alt="icon"
+              />
+            </div>
+            <h3 class="approach-title">История создания</h3>
+            <p class="approach-desc">
+              Мы начали с простой идеи: рынок недвижимости заслуживает лучшего
+              сервиса. Отказавшись от хаоса традиционных досок объявлений, мы
+              создали платформу, где дизайн и технологии служат одной цели —
+              помочь вам найти свое идеальное место.
+            </p>
+          </div>
+          <div class="approach-card card-transparency">
+            <div class="approach-icon">
+              <img
+                src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/shield-check.svg"
+                class="about-approach-icon"
+                alt="icon"
+              />
+            </div>
+            <h3 class="approach-title">Прозрачность</h3>
+            <p class="approach-desc">
+              Никаких скрытых комиссий и фейковых объявлений. Только проверенная
+              информация.
+            </p>
+          </div>
+          <div class="approach-card card-aesthetics">
+            <div class="approach-icon">
+              <img
+                src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/sparkles.svg"
+                class="about-approach-icon"
+                alt="icon"
+              />
+            </div>
+            <h3 class="approach-title">Эстетика</h3>
+            <p class="approach-desc">
+              Мы верим, что поиск жилья должен вдохновлять. Наш интерфейс создан
+              для этого.
+            </p>
+          </div>
+          <div class="approach-card card-support">
+            <div class="approach-icon">
+              <img
+                src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/zap.svg"
+                class="about-approach-icon"
+                alt="icon"
+              />
+            </div>
+            <h3 class="approach-title">Технологичность</h3>
+            <p class="approach-desc">
+              Платформа спроектирована с упором на производительность.
+              Моментальная фильтрация данных и отзывчивый интерфейс экономят
+              ваше время при поиске недвижимости.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="about-why-us">
+        <h2 class="about-section-title text-center">Почему выбирают нас</h2>
+        <div class="why-us-grid">
+          <div class="why-us-item">
+            <div class="why-us-icon">
+              <img
+                src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/map.svg"
+                class="about-why-us-icon"
+                alt="icon"
+              />
+            </div>
+            <div>
+              <h4 class="why-us-title">Интеллектуальный поиск</h4>
+              <p class="why-us-desc">
+                Умные фильтры и интеграция с картами для точного подбора
+                объектов по вашим критериям.
+              </p>
+            </div>
+          </div>
+          <div class="why-us-item">
+            <div class="why-us-icon">
+              <img
+                src="https://cdn.jsdelivr.net/npm/lucide-static@0.359.0/icons/bar-chart-2.svg"
+                class="about-why-us-icon"
+                alt="icon"
+              />
+            </div>
+            <div>
+              <h4 class="why-us-title">Детальная аналитика</h4>
+              <p class="why-us-desc">
+                Предоставляем данные о рыночных трендах и историю цен для
+                принятия взвешенных решений.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-grid">
+        <div class="footer-left">
+          <h3 class="logo-footer">MESTO.KZ</h3>
+          <p>
+            Современная платформа для поиска недвижимости в<br />Казахстане.
+            Только проверенные объявления и актуальная<br />аналитика.
+          </p>
+          <p class="copyright">&copy; 2026 Mesto.kz. Все права защищены.</p>
+        </div>
+
+        <div class="footer-right">
+          <h4>КОНТАКТЫ</h4>
+          <p>+7 (705) 197-01-06</p>
+          <p>not.quelex@list.ru</p>
+          <div class="social-links">
+            <a href="https://www.instagram.com/dopamineadddicted/">Instagram</a>
+            <a href="https://www.tiktok.com/@fuckthewolrd?lang=ru-RU">TikTok</a>
+            <a href="https://www.facebook.com/?locale=ru_RU">Facebook</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="js/theme.js"></script>
+  </body>
+</html>
